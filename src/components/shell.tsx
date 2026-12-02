@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { MonthKey } from "@/domain/expense";
 import { withMonth } from "@/lib/month-selection";
+import { Icon, type IconName } from "./icons";
 
 interface ShellProps {
   title: string;
@@ -11,10 +12,15 @@ interface ShellProps {
   children: React.ReactNode;
 }
 
-const TABS = [
-  { id: "resumo", label: "Resumo", path: "/" },
-  { id: "compras", label: "Compras", path: "/compras" },
-] as const;
+const TABS: readonly {
+  id: ShellProps["active"];
+  label: string;
+  path: string;
+  icon: IconName;
+}[] = [
+  { id: "resumo", label: "Resumo", path: "/", icon: "chart" },
+  { id: "compras", label: "Compras", path: "/compras", icon: "list" },
+];
 
 export function Shell({
   title,
@@ -26,35 +32,40 @@ export function Shell({
 }: ShellProps) {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col">
-      <header className="flex items-center justify-between gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-2">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+      <header className="flex items-end justify-between gap-3 px-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-3">
+        <h1 className="text-[32px] leading-none font-medium tracking-tight">{title}</h1>
         {demo && (
-          <span className="rounded-full bg-warn-soft px-3 py-1 text-xs font-medium text-warn">
+          <span className="flex items-center gap-1.5 pb-1 text-xs text-muted">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
             Dados fictícios
           </span>
         )}
       </header>
 
-      <main className="flex flex-1 flex-col gap-4 px-4 pb-28">{children}</main>
+      <main className="flex flex-1 flex-col gap-4 px-4 pb-32">{children}</main>
 
       <nav
         aria-label="Principal"
-        className="fixed inset-x-0 bottom-0 border-t border-line bg-surface/95 backdrop-blur"
+        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2"
       >
-        <ul className="mx-auto flex max-w-xl pb-[env(safe-area-inset-bottom)]">
-          {TABS.map((tab) => (
-            <li key={tab.id} className="flex-1">
-              <Link
-                href={withMonth(tab.path, month, currentMonth)}
-                aria-current={tab.id === active ? "page" : undefined}
-                className={`flex min-h-14 items-center justify-center text-sm font-medium ${
-                  tab.id === active ? "text-accent" : "text-muted"
-                }`}
-              >
-                {tab.label}
-              </Link>
-            </li>
-          ))}
+        <ul className="flex gap-1 rounded-full border border-line bg-surface/80 p-1.5 backdrop-blur-xl">
+          {TABS.map((tab) => {
+            const isActive = tab.id === active;
+            return (
+              <li key={tab.id}>
+                <Link
+                  href={withMonth(tab.path, month, currentMonth)}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-medium ${
+                    isActive ? "bg-ink text-bg" : "text-muted"
+                  }`}
+                >
+                  <Icon name={tab.icon} className="size-[18px]" />
+                  <span>{tab.label}</span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </div>

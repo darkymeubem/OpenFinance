@@ -24,9 +24,7 @@ export function MonthPicker({ months, selected, current, path }: MonthPickerProp
                 aria-label={formatMonthLong(month)}
                 scroll={false}
                 className={`flex min-h-11 items-center rounded-full px-4 text-sm font-medium capitalize ${
-                  isSelected
-                    ? "bg-accent text-surface"
-                    : "border border-line bg-surface text-ink"
+                  isSelected ? "bg-ink text-bg" : "bg-track text-muted"
                 }`}
               >
                 {formatMonthChip(month)}

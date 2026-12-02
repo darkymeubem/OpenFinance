@@ -15,16 +15,16 @@ interface MonthlyBarsProps {
   current: MonthKey;
 }
 
-const BAR_AREA_PX = 112;
+const BAR_AREA_PX = 104;
 
 export function MonthlyBars({ months, selected, current }: MonthlyBarsProps) {
   const max = Math.max(...months.map((m) => m.totalCents), 1);
   return (
-    <section aria-labelledby="evolution-heading" className="rounded-3xl bg-surface p-5">
-      <h2 id="evolution-heading" className="text-base font-semibold">
+    <section aria-labelledby="evolution-heading" className="card p-6">
+      <h2 id="evolution-heading" className="text-sm text-muted">
         Evolução mensal
       </h2>
-      <ul className="mt-4 flex items-end gap-2">
+      <ul className="mt-5 flex items-end gap-3">
         {months.map((m) => {
           const isSelected = m.month === selected;
           const height =
@@ -36,18 +36,18 @@ export function MonthlyBars({ months, selected, current }: MonthlyBarsProps) {
                 scroll={false}
                 aria-label={`${formatMonthLong(m.month)}: ${formatBRL(m.totalCents)}`}
                 aria-current={isSelected ? "true" : undefined}
-                className="flex flex-col items-center gap-1"
+                className="flex flex-col items-center gap-1.5"
               >
                 <span className="tabular text-[11px] text-muted">
                   {formatBRLCompact(m.totalCents)}
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`w-full rounded-lg ${isSelected ? "bg-accent" : "bg-line"}`}
+                  className={`w-full max-w-7 rounded-full ${isSelected ? "bg-ink" : "bg-track"}`}
                   style={{ height }}
                 />
                 <span
-                  className={`text-xs capitalize ${isSelected ? "font-semibold" : "text-muted"}`}
+                  className={`text-xs capitalize ${isSelected ? "font-medium text-ink" : "text-muted"}`}
                 >
                   {formatMonthShort(m.month)}
                 </span>

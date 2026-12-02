@@ -1,7 +1,7 @@
 import type { Expense } from "@/domain/expense";
 import { dayKeyOf } from "@/domain/months";
-import { categoryColor } from "@/lib/categories";
 import { formatBRL, formatDayHeading, formatTime } from "@/lib/format";
+import { CategoryBadge } from "./category-badge";
 
 function groupByDay(expenses: readonly Expense[]): { day: string; items: Expense[] }[] {
   const groups = new Map<string, Expense[]>();
@@ -14,31 +14,23 @@ function groupByDay(expenses: readonly Expense[]): { day: string; items: Expense
 
 export function ExpenseList({ expenses }: { expenses: readonly Expense[] }) {
   if (expenses.length === 0) {
-    return (
-      <p className="rounded-3xl bg-surface p-5 text-sm text-muted">
-        Nenhuma compra neste mês.
-      </p>
-    );
+    return <p className="card p-6 text-sm text-muted">Nenhuma compra neste mês.</p>;
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       {groupByDay(expenses).map(({ day, items }) => (
         <section key={day} aria-label={formatDayHeading(items[0]!.date)}>
-          <h3 className="px-1 pb-2 text-xs font-semibold tracking-wide text-muted uppercase">
+          <h3 className="px-3 pb-2 text-xs text-muted first-letter:uppercase">
             {formatDayHeading(items[0]!.date)}
           </h3>
-          <ul className="overflow-hidden rounded-3xl bg-surface">
+          <ul className="card overflow-hidden px-2">
             {items.map((e) => (
               <li
                 key={e.id}
-                className="flex min-h-16 items-center gap-3 border-b border-line px-4 py-3 last:border-b-0"
+                className="flex min-h-[68px] items-center gap-3 border-b border-line px-3 py-3 last:border-b-0"
               >
-                <span
-                  aria-hidden="true"
-                  className="size-3 shrink-0 rounded-full"
-                  style={{ background: categoryColor(e.category) }}
-                />
+                <CategoryBadge category={e.category} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[15px] font-medium">{e.merchant}</p>
                   <p className="truncate text-xs text-muted">
@@ -46,7 +38,7 @@ export function ExpenseList({ expenses }: { expenses: readonly Expense[] }) {
                     {e.card ? ` · ${e.card}` : ""}
                   </p>
                 </div>
-                <p className="tabular shrink-0 text-[15px] font-semibold">
+                <p className="tabular shrink-0 text-[15px] font-medium">
                   {formatBRL(e.amountCents)}
                 </p>
               </li>

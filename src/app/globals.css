@@ -1,40 +1,42 @@
 @import "tailwindcss";
 
+/*
+ * Estilo minimalista, inspirado no componente "Counter" do Figma de referência:
+ * cartões "squircle" sem borda, claro sobre cinza e escuro com brilho laranja.
+ */
 :root {
-  --bg: #f5f5f1;
+  --bg: #efefef;
   --surface: #ffffff;
-  --ink: #17211c;
-  --muted: #5f6b64;
-  --line: #e3e5de;
-  --accent: #0d7455;
-  --accent-soft: #dcf0e7;
-  --warn: #9a5b00;
-  --warn-soft: #fbefd6;
+  --ink: #0d0d0d;
+  --muted: #6e6e73;
+  --line: rgba(0, 0, 0, 0.07);
+  --track: rgba(0, 0, 0, 0.06);
+  --accent: #d9480f;
+  --warn: #6e6e73;
 
-  --cat-alimentacao: #c9731a;
-  --cat-mercado: #2a8f60;
-  --cat-transporte: #2f74b5;
-  --cat-saude: #b83f72;
-  --cat-outros: #7b857e;
+  --cat-alimentacao: #ff9500;
+  --cat-mercado: #34c759;
+  --cat-transporte: #007aff;
+  --cat-saude: #ff2d55;
+  --cat-outros: #8e8e93;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1411;
-    --surface: #17201b;
-    --ink: #eef2ee;
-    --muted: #9aa69e;
-    --line: #26322b;
-    --accent: #4cc596;
-    --accent-soft: #163528;
-    --warn: #f0b95a;
-    --warn-soft: #3a2c10;
+    --bg: #000000;
+    --surface: #161618;
+    --ink: #f5f5f5;
+    --muted: #9a9a9f;
+    --line: rgba(255, 255, 255, 0.1);
+    --track: rgba(255, 255, 255, 0.1);
+    --accent: #ff8a3d;
+    --warn: #9a9a9f;
 
-    --cat-alimentacao: #e8984a;
-    --cat-mercado: #4cc596;
-    --cat-transporte: #62a8e8;
-    --cat-saude: #e47aa6;
-    --cat-outros: #98a39b;
+    --cat-alimentacao: #ff9f0a;
+    --cat-mercado: #30d158;
+    --cat-transporte: #0a84ff;
+    --cat-saude: #ff375f;
+    --cat-outros: #8e8e93;
   }
 }
 
@@ -44,13 +46,12 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-track: var(--track);
   --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
   --color-warn: var(--warn);
-  --color-warn-soft: var(--warn-soft);
   --font-sans:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    sans-serif;
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
@@ -68,12 +69,55 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Esconde a barra de rolagem do seletor de meses, mantendo a rolagem por toque. */
 .no-scrollbar {
   scrollbar-width: none;
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Cartão base: branco no tema claro, vidro escuro no tema escuro. */
+.card {
+  background: var(--surface);
+  border-radius: 2rem;
+}
+
+/* Cartão de destaque: no escuro ganha o brilho laranja na base. */
+.card-glow > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card {
+    background: linear-gradient(180deg, #2a2a2c 0%, #121214 40%, #0a0a0b 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  }
+
+  .card-glow {
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 28px 60px -30px rgba(255, 110, 20, 0.55);
+  }
+
+  .card-glow::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 55%;
+    pointer-events: none;
+    background: radial-gradient(
+      120% 90% at 50% 135%,
+      #ffb066 0%,
+      #ff6a1a 28%,
+      rgba(190, 40, 0, 0.55) 52%,
+      transparent 78%
+    );
+  }
 }
 
 a:focus-visible {
