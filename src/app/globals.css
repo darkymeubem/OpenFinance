@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f5f5f1;
+  --surface: #ffffff;
+  --ink: #17211c;
+  --muted: #5f6b64;
+  --line: #e3e5de;
+  --accent: #0d7455;
+  --accent-soft: #dcf0e7;
+  --warn: #9a5b00;
+  --warn-soft: #fbefd6;
+
+  --cat-alimentacao: #c9731a;
+  --cat-mercado: #2a8f60;
+  --cat-transporte: #2f74b5;
+  --cat-saude: #b83f72;
+  --cat-outros: #7b857e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1411;
+    --surface: #17201b;
+    --ink: #eef2ee;
+    --muted: #9aa69e;
+    --line: #26322b;
+    --accent: #4cc596;
+    --accent-soft: #163528;
+    --warn: #f0b95a;
+    --warn-soft: #3a2c10;
+
+    --cat-alimentacao: #e8984a;
+    --cat-mercado: #4cc596;
+    --cat-transporte: #62a8e8;
+    --cat-saude: #e47aa6;
+    --cat-outros: #98a39b;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Esconde a barra de rolagem do seletor de meses, mantendo a rolagem por toque. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
