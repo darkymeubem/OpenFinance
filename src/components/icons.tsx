@@ -1,4 +1,19 @@
-export type IconName = "chart" | "list" | "coffee" | "cart" | "car" | "heart" | "tag";
+export type IconName =
+  | "chart"
+  | "list"
+  | "coffee"
+  | "cart"
+  | "car"
+  | "heart"
+  | "tag"
+  | "clock"
+  | "coin"
+  | "search"
+  | "arrow-up"
+  | "arrow-down"
+  | "chevron-left"
+  | "chevron-right"
+  | "target";
 
 const PATHS: Record<IconName, string[]> = {
   chart: ["M5 20V11", "M12 20V4", "M19 20v-6"],
@@ -24,6 +39,22 @@ const PATHS: Record<IconName, string[]> = {
   ],
   heart: ["M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"],
   tag: ["M3 12V4h8l10 10-8 8L3 12z", "M7.5 7.5h.01"],
+  clock: ["M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0", "M12 7v5l3 2"],
+  coin: [
+    "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0",
+    "M12 7v10",
+    "M14.5 9.5h-3.2a1.5 1.5 0 0 0 0 3h1.4a1.5 1.5 0 0 1 0 3H9.5",
+  ],
+  search: ["M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z", "M21 21l-4.3-4.3"],
+  "arrow-up": ["M12 19V5", "M5 12l7-7 7 7"],
+  "arrow-down": ["M12 5v14", "M19 12l-7 7-7-7"],
+  "chevron-left": ["M15 6l-6 6 6 6"],
+  "chevron-right": ["M9 6l6 6-6 6"],
+  target: [
+    "M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0",
+    "M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0",
+    "M12 12h.01",
+  ],
 };
 
 /** Ícones de traço fino (24x24), herdam a cor do texto. */

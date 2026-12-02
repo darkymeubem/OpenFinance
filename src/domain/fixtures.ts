@@ -14,21 +14,21 @@ interface MerchantTemplate {
 }
 
 const MERCHANTS: readonly MerchantTemplate[] = [
-  { name: "Padaria Estrela", category: "Alimentação", minCents: 1200, maxCents: 4500 },
+  { name: "Padaria Estrela", category: "Alimentação", minCents: 480, maxCents: 1800 },
   {
     name: "Restaurante Sabor Caseiro",
     category: "Alimentação",
-    minCents: 3500,
-    maxCents: 9800,
+    minCents: 1400,
+    maxCents: 3920,
   },
-  { name: "Burger Quintal", category: "Alimentação", minCents: 2800, maxCents: 7200 },
-  { name: "Mercado Bom Preço", category: "Mercado", minCents: 6000, maxCents: 32000 },
-  { name: "Atacadão Central", category: "Mercado", minCents: 15000, maxCents: 48000 },
-  { name: "Corrida Ligeirinho", category: "Transporte", minCents: 900, maxCents: 3800 },
-  { name: "Posto Boa Viagem", category: "Transporte", minCents: 9000, maxCents: 22000 },
-  { name: "Farmácia Vida", category: "Saúde", minCents: 2200, maxCents: 14000 },
-  { name: "Livraria Folha Solta", category: "Outros", minCents: 3500, maxCents: 12000 },
-  { name: "Cinema Tela Grande", category: "Outros", minCents: 2800, maxCents: 7000 },
+  { name: "Burger Quintal", category: "Alimentação", minCents: 1120, maxCents: 2880 },
+  { name: "Mercado Bom Preço", category: "Mercado", minCents: 2400, maxCents: 12800 },
+  { name: "Atacadão Central", category: "Mercado", minCents: 6000, maxCents: 19200 },
+  { name: "Corrida Ligeirinho", category: "Transporte", minCents: 360, maxCents: 1520 },
+  { name: "Posto Boa Viagem", category: "Transporte", minCents: 3600, maxCents: 8800 },
+  { name: "Farmácia Vida", category: "Saúde", minCents: 880, maxCents: 5600 },
+  { name: "Livraria Folha Solta", category: "Outros", minCents: 1400, maxCents: 4800 },
+  { name: "Cinema Tela Grande", category: "Outros", minCents: 1120, maxCents: 2800 },
 ];
 
 const CARD = "Cartão Demo";

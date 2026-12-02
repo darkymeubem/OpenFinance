@@ -5,7 +5,7 @@ import { Icon, type IconName } from "./icons";
 
 interface ShellProps {
   title: string;
-  active: "resumo" | "compras";
+  active: "resumo" | "historico" | "economia";
   month: MonthKey;
   currentMonth: MonthKey;
   demo: boolean;
@@ -19,7 +19,8 @@ const TABS: readonly {
   icon: IconName;
 }[] = [
   { id: "resumo", label: "Resumo", path: "/", icon: "chart" },
-  { id: "compras", label: "Compras", path: "/compras", icon: "list" },
+  { id: "historico", label: "Histórico", path: "/historico", icon: "clock" },
+  { id: "economia", label: "Economia", path: "/economia", icon: "coin" },
 ];
 
 export function Shell({
