@@ -38,7 +38,10 @@ export function SummaryCard(props: SummaryCardProps) {
   const ratio = changePercent === null ? null : 1 + changePercent / 100;
 
   return (
-    <section aria-labelledby="total-heading" className="card card-glow px-6 pt-7 pb-14">
+    <section
+      aria-labelledby="total-heading"
+      className="card card-glow px-6 pt-7 pb-14 lg:px-10 lg:pt-9 lg:pb-16"
+    >
       <h2
         id="total-heading"
         className="text-center text-sm text-muted first-letter:uppercase"
@@ -46,12 +49,12 @@ export function SummaryCard(props: SummaryCardProps) {
         Total em {formatMonthLong(month)}
       </h2>
       <p
-        className="tabular mt-2 text-center text-[44px] leading-none font-light tracking-tight"
+        className="tabular mt-2 text-center text-[44px] leading-none font-light tracking-tight lg:text-6xl"
         data-testid="month-total"
       >
         {formatBRL(totalCents)}
       </p>
-      <p className="mx-auto mt-3 max-w-xs text-center text-sm leading-snug text-muted">
+      <p className="mx-auto mt-3 max-w-xs text-center text-sm lg:max-w-md lg:text-base leading-snug text-muted">
         <Strong>
           {purchaseCount} {purchaseCount === 1 ? "compra" : "compras"}
         </Strong>{" "}

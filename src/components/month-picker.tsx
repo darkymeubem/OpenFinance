@@ -13,7 +13,7 @@ interface MonthPickerProps {
 export function MonthPicker({ months, selected, current, path }: MonthPickerProps) {
   return (
     <nav aria-label="Mês">
-      <ul className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1">
+      <ul className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:px-0 lg:flex-wrap lg:overflow-visible">
         {months.map((month) => {
           const isSelected = month === selected;
           return (
