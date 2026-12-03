@@ -50,9 +50,9 @@ test.describe("Resumo: gráfico de 12 meses e navegação", () => {
     const month = new URL(page.url()).searchParams.get("mes");
 
     const main = page.getByRole("navigation", { name: "Principal" });
-    await main.getByText("Histórico").click();
+    await main.getByRole("link", { name: "Histórico" }).click();
     await expect(page).toHaveURL(new RegExp(`/historico\\?mes=${month}`));
-    await main.getByText("Economia").click();
+    await main.getByRole("link", { name: "Economia" }).click();
     await expect(page).toHaveURL(new RegExp(`/economia\\?mes=${month}`));
   });
 

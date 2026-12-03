@@ -13,7 +13,9 @@ export type IconName =
   | "arrow-down"
   | "chevron-left"
   | "chevron-right"
-  | "target";
+  | "target"
+  | "calendar"
+  | "plus";
 
 const PATHS: Record<IconName, string[]> = {
   chart: ["M5 20V11", "M12 20V4", "M19 20v-6"],
@@ -55,6 +57,13 @@ const PATHS: Record<IconName, string[]> = {
     "M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0",
     "M12 12h.01",
   ],
+  calendar: [
+    "M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z",
+    "M4 10h16",
+    "M8 3v4",
+    "M16 3v4",
+  ],
+  plus: ["M12 5v14", "M5 12h14"],
 };
 
 /** Ícones de traço fino (24x24), herdam a cor do texto. */

@@ -1,3 +1,5 @@
+import os from "node:os";
+import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3100;
@@ -26,6 +28,11 @@ export default defineConfig({
     timeout: 180_000,
     // Os testes sempre usam dados fictícios, nunca a planilha real.
     // A meta é fixa aqui para os testes não dependerem do .env.local de quem roda.
-    env: { DATA_SOURCE: "fixtures", MONTHLY_BUDGET: "900" },
+    env: {
+      DATA_SOURCE: "fixtures",
+      MONTHLY_BUDGET: "900",
+      // Os testes nunca tocam em data/planos.json de verdade.
+      PLANS_FILE: path.join(os.tmpdir(), "openfinance-e2e-planos.json"),
+    },
   },
 });

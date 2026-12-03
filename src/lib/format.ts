@@ -51,3 +51,11 @@ export const formatTime = (iso: string): string =>
     minute: "2-digit",
     timeZone: TIME_ZONE,
   }).format(new Date(iso));
+
+/** "20 de dez." a partir de yyyy-MM-dd. */
+export const formatDayShort = (day: string): string =>
+  new Intl.DateTimeFormat("pt-BR", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  }).format(new Date(`${day}T00:00:00Z`));

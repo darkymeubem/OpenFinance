@@ -4,11 +4,13 @@ Interface local, pensada para o celular, que consulta os gastos registrados auto
 
 ## Estado atual
 
-A interface está pronta com dados fictícios, responsiva (celular com barra de navegação inferior; computador com menu lateral e grade de cards) e com tema claro e escuro. Há três telas:
+A interface está pronta com dados fictícios, responsiva (celular com barra de navegação inferior; computador com menu lateral e grade de cards) e com tema claro e escuro. Há quatro telas:
 
 - **Resumo**: total do mês, meta mensal, indicadores, evolução de 6 ou 12 meses, categorias (barras ou bolhas), ritmo acumulado do mês, comparação com o mês anterior, maiores estabelecimentos e últimas compras.
 - **Histórico**: todas as transações, com busca por estabelecimento (sem acento e sem caixa), filtros de mês e categoria, ordenação e paginação.
 - **Economia**: progresso da meta, projeção de fim de mês (só após 5 dias de dados), quanto sobra por dia e alternativas para economizar calculadas a partir dos gastos.
+
+- **Planejar**: gastos futuros (aliança, date, jantar) com valor estimado, data e categoria. A tela soma o planejado ao gasto real do mês, compara com a meta e, se estourar, sugere qual item adiar. Cada item pode ser marcado como pago (sai da conta planejada, porque a compra real passa a vir da planilha), cancelado, reativado ou apagado. Os planos ficam em `data/planos.json`, ignorado pelo Git; `PLANS_FILE` troca o caminho.
 
 As visualizações mudam por parâmetros na URL (`mes`, `meses`, `vista`, `categoria`, `q`, `ordem`, `pagina`), sem JavaScript no cliente. A meta mensal vem de `MONTHLY_BUDGET` (em reais, ex.: `900`) no `.env.local`; sem ela, a meta some e a tela Economia mostra uma dica. A leitura da planilha real ainda não foi implementada: com `DATA_SOURCE=fixtures`, que é o padrão, tudo vem de dados inventados, e a interface exibe o aviso "Dados fictícios".
 
