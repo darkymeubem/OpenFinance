@@ -53,7 +53,7 @@ export default async function EconomiaPage({
         current={currentMonth}
         path="/economia"
       />
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-start">
+      <div className="grid grid-cols-1 gap-5 *:min-w-0 lg:grid-cols-2 lg:items-start">
         <div className="flex flex-col gap-5">
           {budgetCents === null ? (
             <p className="card p-6 text-sm text-muted" data-testid="budget-hint">
@@ -64,6 +64,7 @@ export default async function EconomiaPage({
               spentCents={spent}
               budgetCents={budgetCents}
               projectedCents={projection.projectedCents}
+              projectionReliable={projection.reliable}
               month={selectedMonth}
               now={now}
             />

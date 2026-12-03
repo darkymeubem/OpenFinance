@@ -25,6 +25,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
     // Os testes sempre usam dados fictícios, nunca a planilha real.
-    env: { DATA_SOURCE: "fixtures" },
+    // A meta é fixa aqui para os testes não dependerem do .env.local de quem roda.
+    env: { DATA_SOURCE: "fixtures", MONTHLY_BUDGET: "900" },
   },
 });

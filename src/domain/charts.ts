@@ -1,6 +1,5 @@
-import { dayKeyOf, monthKeyOf } from "./months";
+import { dayKeyOf, daysInMonth } from "./months";
 import type { Expense, MonthKey } from "./expense";
-import { isMonthKey } from "./expense";
 
 /* ------------------------------------------------------------------ */
 /* Parâmetros de URL                                                   */
@@ -55,24 +54,6 @@ export function monthWindow(
 /* ------------------------------------------------------------------ */
 /* Acumulado por dia                                                   */
 /* ------------------------------------------------------------------ */
-
-export function daysInMonth(month: MonthKey): number {
-  if (!isMonthKey(month)) throw new Error(`Mês inválido: ${month}`);
-  return new Date(
-    Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0),
-  ).getUTCDate();
-}
-
-/**
- * Quantos dias do mês já "valeram" em `now` (fuso de São Paulo): o dia de hoje se
- * `month` é o mês corrente, o mês inteiro se já passou, 0 se ainda não começou.
- */
-export function elapsedDays(month: MonthKey, now: Date): number {
-  const nowMonth = monthKeyOf(now);
-  if (month < nowMonth) return daysInMonth(month);
-  if (month > nowMonth) return 0;
-  return Math.min(Number(dayKeyOf(now.toISOString()).slice(8, 10)), daysInMonth(month));
-}
 
 /**
  * Gasto acumulado (centavos) por dia do mês: o índice 0 é o dia 1. Dias sem compra

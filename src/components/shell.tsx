@@ -51,7 +51,7 @@ export function Shell({
         </p>
         <nav aria-label="Principal" className="mt-10">
           <p className="px-3 text-[11px] font-medium tracking-widest text-[#8e8e93]">
-            MANAGE
+            Menu
           </p>
           <ul className="mt-3 flex flex-col gap-1">
             {items.map((tab) => (
@@ -78,7 +78,7 @@ export function Shell({
         {demo && (
           <p className="mt-auto flex items-center gap-1.5 px-3 text-xs text-[#8e8e93]">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-[#ff8a3d]" />
-            <span className="before:content-['Dados_fictícios']" />
+            Dados fictícios
           </p>
         )}
       </aside>
@@ -111,7 +111,7 @@ export function Shell({
               <Link
                 href={tab.href}
                 aria-current={tab.isActive ? "page" : undefined}
-                className={`flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-medium ${
+                className={`flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium ${
                   tab.isActive ? "bg-ink text-bg" : "text-muted"
                 }`}
               >

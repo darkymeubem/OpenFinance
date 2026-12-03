@@ -127,7 +127,9 @@ export function HistoryList({ expenses }: { expenses: readonly Expense[] }) {
                 <th scope="row" className="px-3 py-3 font-medium">
                   <span className="flex items-center gap-3">
                     <CategoryBadge category={e.category} />
-                    <span className="min-w-0 truncate">{e.merchant}</span>
+                    <span className="min-w-0 max-w-[18rem] truncate xl:max-w-[26rem]">
+                      {e.merchant}
+                    </span>
                   </span>
                 </th>
                 <td className="px-3 py-3 text-muted">{e.category}</td>

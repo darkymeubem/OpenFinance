@@ -11,7 +11,7 @@ const ORDER_LABELS: Record<SortOrder, string> = {
 };
 
 const fieldClass =
-  "min-h-11 w-full rounded-full bg-track px-4 text-[15px] text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent";
+  "min-h-11 w-full rounded-full bg-track px-4 text-base text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 function Field({
   id,

@@ -5,7 +5,7 @@ const budgetInput = z.preprocess((value) => {
   if (typeof value !== "string") return value;
   const trimmed = value.trim().replace(",", ".");
   return trimmed === "" ? undefined : trimmed;
-}, z.coerce.number().positive().max(1_000_000_000).optional());
+}, z.coerce.number().min(0.01).max(1_000_000_000).optional());
 
 const schema = z.object({
   DATA_SOURCE: z.enum(["fixtures", "sheets"]).default("fixtures"),

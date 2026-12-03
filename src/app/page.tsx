@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { expensesOfMonth, percentChange, sumCents } from "@/domain/aggregations";
+import { sortExpenses } from "@/domain/history";
 import { projectMonthEnd } from "@/domain/insights";
 import { shiftMonth } from "@/domain/months";
 import { CategoryPanel } from "@/components/charts/category-panel";
@@ -38,6 +39,7 @@ export default async function ResumoPage({
   const previousMonth = shiftMonth(selectedMonth, -1);
   const previousExpenses = expensesOfMonth(expenses, previousMonth);
   const total = sumCents(monthExpenses);
+  const projection = projectMonthEnd(expenses, selectedMonth, now);
   const previousTotal = sumCents(previousExpenses);
 
   return (
@@ -55,8 +57,12 @@ export default async function ResumoPage({
         path="/"
       />
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className={monthlyBudgetCents === null ? "lg:col-span-12" : "lg:col-span-5"}>
+      <div className="grid grid-cols-1 gap-4 *:min-w-0 lg:grid-cols-12">
+        <div
+          className={
+            monthlyBudgetCents === null ? "lg:col-span-12" : "lg:col-span-5 lg:*:h-full"
+          }
+        >
           <SummaryCard
             month={selectedMonth}
             previousMonth={previousMonth}
@@ -67,13 +73,12 @@ export default async function ResumoPage({
         </div>
 
         {monthlyBudgetCents !== null && (
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 lg:*:h-full">
             <BudgetCard
               spentCents={total}
               budgetCents={monthlyBudgetCents}
-              projectedCents={
-                projectMonthEnd(expenses, selectedMonth, now).projectedCents
-              }
+              projectedCents={projection.projectedCents}
+              projectionReliable={projection.reliable}
               month={selectedMonth}
               now={now}
             />
@@ -81,10 +86,10 @@ export default async function ResumoPage({
         )}
 
         <div className="lg:col-span-12">
-          <KpiCards expenses={monthExpenses} month={selectedMonth} />
+          <KpiCards expenses={monthExpenses} month={selectedMonth} now={now} />
         </div>
 
-        <div className="lg:col-span-8">
+        <div className="lg:col-span-8 lg:*:h-full">
           <MonthlyEvolution
             expenses={expenses}
             selected={selectedMonth}
@@ -92,11 +97,11 @@ export default async function ResumoPage({
             query={query}
           />
         </div>
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-4 lg:*:h-full">
           <CategoryPanel expenses={monthExpenses} query={query} />
         </div>
 
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-6 lg:*:h-full">
           <PaceChart
             expenses={expenses}
             month={selectedMonth}
@@ -104,7 +109,7 @@ export default async function ResumoPage({
             now={now}
           />
         </div>
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-6 lg:*:h-full">
           <MonthComparison
             current={monthExpenses}
             previous={previousExpenses}
@@ -113,7 +118,7 @@ export default async function ResumoPage({
           />
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 lg:*:h-full">
           <TopMerchants expenses={monthExpenses} />
         </div>
         <section
@@ -131,7 +136,9 @@ export default async function ResumoPage({
               Ver todas
             </Link>
           </div>
-          <ExpenseList expenses={monthExpenses.slice(0, RECENT_COUNT)} />
+          <ExpenseList
+            expenses={sortExpenses(monthExpenses, "recentes").slice(0, RECENT_COUNT)}
+          />
         </section>
       </div>
     </Shell>

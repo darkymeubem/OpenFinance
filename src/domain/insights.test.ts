@@ -267,3 +267,32 @@ describe("buildInsights", () => {
     ).toEqual([]);
   });
 });
+
+describe("confiabilidade da projeção", () => {
+  const early = new Date("2026-11-03T15:00:00Z"); // dia 3 em São Paulo
+
+  it("não é confiável nos primeiros dias do mês atual, mas é a partir do 5º dia", () => {
+    const expenses = [exp("2026-11", 90_600)];
+    expect(projectMonthEnd(expenses, "2026-11", early).reliable).toBe(false);
+    expect(
+      projectMonthEnd(expenses, "2026-11", new Date("2026-11-05T15:00:00Z")).reliable,
+    ).toBe(true);
+  });
+
+  it("mês passado é confiável e mês futuro não", () => {
+    expect(projectMonthEnd([exp("2026-10", 100)], "2026-10", NOW).reliable).toBe(true);
+    expect(projectMonthEnd([], "2026-12", NOW).reliable).toBe(false);
+  });
+
+  it("não sugere projeção nos primeiros dias, mas mantém o quanto pode gastar por dia", () => {
+    const ids = buildInsights({
+      expenses: [exp("2026-11", 50_000)],
+      month: "2026-11",
+      previousMonth: "2026-10",
+      budgetCents: 90_000,
+      now: early,
+    }).map((i) => i.id);
+    expect(ids).not.toContain("meta-projecao");
+    expect(ids).toContain("meta-por-dia");
+  });
+});

@@ -24,6 +24,12 @@ describe("loadConfig", () => {
     expect(() => loadConfig(env({ MONTHLY_BUDGET: "abc" }))).toThrow(
       /Configuração inválida/,
     );
+    expect(() => loadConfig(env({ MONTHLY_BUDGET: "0.001" }))).toThrow(
+      /Configuração inválida/,
+    );
+    expect(() => loadConfig(env({ MONTHLY_BUDGET: "0" }))).toThrow(
+      /Configuração inválida/,
+    );
     expect(() => loadConfig(env({ MONTHLY_BUDGET: "-5" }))).toThrow(
       /Configuração inválida/,
     );

@@ -1,5 +1,5 @@
 import type { Expense, MonthKey } from "./expense";
-import { dayKeyOf, monthKeyOf } from "./months";
+import { elapsedDays } from "./months";
 
 export interface MonthKpis {
   totalCents: number;
@@ -9,19 +9,6 @@ export interface MonthKpis {
   /** Total ÷ compras (centavos, arredondado). 0 sem compras. */
   averageTicketCents: number;
   largest: Expense | null;
-}
-
-const daysInMonth = (month: MonthKey): number =>
-  new Date(
-    Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0),
-  ).getUTCDate();
-
-/** Dias decorridos do mês: dia de hoje (São Paulo) no mês atual, mês inteiro no passado, 0 no futuro. */
-function elapsedDays(month: MonthKey, now: Date): number {
-  const current = monthKeyOf(now);
-  if (month > current) return 0;
-  if (month < current) return daysInMonth(month);
-  return Number(dayKeyOf(now.toISOString()).slice(8, 10));
 }
 
 /** Indicadores de um mês; `expenses` já deve estar filtrado para `month`. */

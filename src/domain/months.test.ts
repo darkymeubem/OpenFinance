@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { dayKeyOf, monthKeyOf, monthRange, shiftMonth } from "./months";
+import {
+  dayKeyOf,
+  daysInMonth,
+  elapsedDays,
+  monthKeyOf,
+  monthRange,
+  shiftMonth,
+} from "./months";
 
 describe("monthKeyOf", () => {
   it("usa o fuso de São Paulo na virada do mês", () => {
@@ -39,5 +46,21 @@ describe("monthRange", () => {
 
   it("devolve um mês quando início e fim coincidem", () => {
     expect(monthRange("2026-05", "2026-05")).toEqual(["2026-05"]);
+  });
+});
+
+describe("daysInMonth / elapsedDays", () => {
+  it("conta os dias, inclusive em ano bissexto", () => {
+    expect(daysInMonth("2026-02")).toBe(28);
+    expect(daysInMonth("2028-02")).toBe(29);
+    expect(daysInMonth("2026-12")).toBe(31);
+  });
+
+  it("usa o dia de hoje no fuso de São Paulo", () => {
+    // 01:00 UTC de 3/dez ainda é 2/dez em São Paulo.
+    const now = new Date("2026-12-03T01:00:00Z");
+    expect(elapsedDays("2026-12", now)).toBe(2);
+    expect(elapsedDays("2026-11", now)).toBe(30);
+    expect(elapsedDays("2027-01", now)).toBe(0);
   });
 });

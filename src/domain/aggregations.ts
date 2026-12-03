@@ -41,20 +41,11 @@ export function totalsByCategory(expenses: readonly Expense[]): CategoryTotal[] 
     .sort((a, b) => b.totalCents - a.totalCents || a.category.localeCompare(b.category));
 }
 
-/**
- * Total por mês, sem buracos: meses sem compras aparecem com zero.
- * O intervalo vai do primeiro mês com dados até `until` (ou o último mês com dados).
- */
-export function monthlyTotals(
-  expenses: readonly Expense[],
-  until?: MonthKey,
-): MonthTotal[] {
+/** Total por mês, sem buracos: do primeiro ao último mês com dados, meses vazios com zero. */
+export function monthlyTotals(expenses: readonly Expense[]): MonthTotal[] {
   if (expenses.length === 0) return [];
   const months = expenses.map((e) => e.month).sort();
-  const first = months[0]!;
-  const last =
-    until && until > months[months.length - 1]! ? until : months[months.length - 1]!;
-  return monthRange(first, last).map((month) => ({
+  return monthRange(months[0]!, months[months.length - 1]!).map((month) => ({
     month,
     totalCents: sumCents(expensesOfMonth(expenses, month)),
   }));

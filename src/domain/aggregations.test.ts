@@ -63,11 +63,7 @@ describe("monthlyTotals", () => {
     ]);
   });
 
-  it("estende até o mês informado e devolve vazio sem dados", () => {
-    expect(monthlyTotals([expense("2026-11", 100)], "2026-12").at(-1)).toEqual({
-      month: "2026-12",
-      totalCents: 0,
-    });
+  it("devolve vazio sem dados", () => {
     expect(monthlyTotals([])).toEqual([]);
   });
 });

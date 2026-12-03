@@ -1,6 +1,11 @@
 import type { MonthKey } from "@/domain/expense";
 import { monthKeyOf } from "@/domain/months";
-import { budgetProgress, dailyAllowance, type BudgetStatus } from "@/domain/insights";
+import {
+  budgetProgress,
+  dailyAllowance,
+  MIN_PROJECTION_DAYS,
+  type BudgetStatus,
+} from "@/domain/insights";
 import { formatBRL, formatMonthLong } from "@/lib/format";
 import { Icon } from "@/components/icons";
 
@@ -8,6 +13,8 @@ interface BudgetCardProps {
   spentCents: number;
   budgetCents: number;
   projectedCents: number;
+  /** false nos primeiros dias do mês: a projeção seria enganosa e não é exibida. */
+  projectionReliable?: boolean;
   month: MonthKey;
   now: Date;
 }
@@ -22,6 +29,7 @@ export function BudgetCard({
   spentCents,
   budgetCents,
   projectedCents,
+  projectionReliable = true,
   month,
   now,
 }: BudgetCardProps) {
@@ -69,7 +77,7 @@ export function BudgetCard({
       <p className="mt-3 text-sm text-muted">
         <span className="font-medium text-ink">
           {remainingCents >= 0
-            ? `Faltam ${formatBRL(remainingCents)}`
+            ? `${isPast ? "Sobraram" : "Faltam"} ${formatBRL(remainingCents)}`
             : `Passou ${formatBRL(-remainingCents)} da meta`}
         </span>{" "}
         · {Math.round((Number.isFinite(ratio) ? ratio : 1) * 100)}% da meta de{" "}
@@ -80,7 +88,13 @@ export function BudgetCard({
           <dt className="text-muted">
             {isPast ? "Fechamento" : "Projeção de fechamento"}
           </dt>
-          <dd className="tabular mt-1 font-medium">{formatBRL(projectedCents)}</dd>
+          {projectionReliable ? (
+            <dd className="tabular mt-1 font-medium">{formatBRL(projectedCents)}</dd>
+          ) : (
+            <dd className="mt-1 text-muted">
+              Disponível após {MIN_PROJECTION_DAYS} dias
+            </dd>
+          )}
         </div>
         {isCurrent && (
           <div>

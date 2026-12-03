@@ -64,7 +64,12 @@ export function generateFixtureExpenses(now: Date = new Date()): Expense[] {
     const year = Number(month.slice(0, 4));
     const monthIndex = Number(month.slice(5, 7)) - 1;
     const lastDay = back === 0 ? todayDay : 28;
-    const count = 12 + Math.floor(random() * 9);
+    const fullMonthCount = 12 + Math.floor(random() * 9);
+    // No mês corrente só entram as compras proporcionais aos dias que já passaram.
+    const count =
+      back === 0
+        ? Math.max(3, Math.round((fullMonthCount * lastDay) / 28))
+        : fullMonthCount;
 
     for (let i = 0; i < count; i++) {
       const merchant = pick(MERCHANTS);
@@ -74,11 +79,12 @@ export function generateFixtureExpenses(now: Date = new Date()): Expense[] {
       const date = new Date(
         Date.UTC(year, monthIndex, day, hour + SAO_PAULO_UTC_OFFSET_HOURS, minute),
       );
-      if (date > now) continue;
+      // Compra "de hoje" que cairia no futuro: recua para um instante já decorrido.
+      const when = date > now ? new Date(now.getTime() - (minute + 1) * 60_000) : date;
       const span = merchant.maxCents - merchant.minCents;
       expenses.push({
-        date: date.toISOString(),
-        month: monthKeyOf(date),
+        date: when.toISOString(),
+        month: monthKeyOf(when),
         merchant: merchant.name,
         amountCents: merchant.minCents + Math.floor((random() * span) / 10) * 10,
         category: merchant.category,

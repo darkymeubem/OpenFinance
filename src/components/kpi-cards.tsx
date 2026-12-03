@@ -35,11 +35,14 @@ function Kpi({ label, value, hint, icon }: KpiProps) {
 export function KpiCards({
   expenses,
   month,
+  now = new Date(),
 }: {
   expenses: readonly Expense[];
   month: MonthKey;
+  /** Instante de referência; a página passa o seu para todos os blocos usarem o mesmo dia. */
+  now?: Date;
 }) {
-  const k = monthKpis(expenses, month, new Date());
+  const k = monthKpis(expenses, month, now);
   return (
     <section
       aria-label="Indicadores do mês"

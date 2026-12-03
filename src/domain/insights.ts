@@ -1,6 +1,6 @@
 import { expensesOfMonth, percentChange, sumCents } from "./aggregations";
 import type { Expense, MonthKey } from "./expense";
-import { monthKeyOf } from "./months";
+import { dayOfMonth, daysInMonth, monthKeyOf } from "./months";
 import { formatBRL, formatMonthLong } from "@/lib/format";
 
 /** Regra de "compras pequenas frequentes": ao menos 6 compras na categoria no mês... */
@@ -31,27 +31,14 @@ export function budgetProgress(spentCents: number, budgetCents: number): BudgetP
   return { ratio, remainingCents: budgetCents - spentCents, status };
 }
 
-function daysInMonthOf(month: MonthKey): number {
-  return new Date(
-    Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0),
-  ).getUTCDate();
-}
-
-/** Dia do mês (1–31) de `now` no fuso de São Paulo. */
-function dayOfMonth(now: Date): number {
-  return Number(
-    new Intl.DateTimeFormat("en-CA", {
-      timeZone: "America/Sao_Paulo",
-      day: "2-digit",
-    }).format(now),
-  );
-}
-
 type Phase = "past" | "current" | "future";
 const phaseOf = (month: MonthKey, now: Date): Phase => {
   const current = monthKeyOf(now);
   return month < current ? "past" : month === current ? "current" : "future";
 };
+
+/** Dias decorridos mínimos para a projeção linear ser considerada confiável. */
+export const MIN_PROJECTION_DAYS = 5;
 
 export interface MonthProjection {
   projectedCents: number;
@@ -60,18 +47,23 @@ export interface MonthProjection {
   daysInMonth: number;
   /** true quando o mês já acabou: a projeção é o total real. */
   finalized: boolean;
+  /**
+   * false nos primeiros dias do mês atual (menos de MIN_PROJECTION_DAYS) e em mês futuro:
+   * extrapolar 1 ou 2 dias de gastos para o mês inteiro dá números enganosos.
+   */
+  reliable: boolean;
 }
 
 /**
  * Mês passado: total real. Mês atual: projeção linear (total ÷ dias decorridos × dias do mês),
- * nunca abaixo do total real. Mês futuro: tudo zero.
+ * nunca abaixo do total real, marcada como não confiável nos primeiros dias. Mês futuro: tudo zero.
  */
 export function projectMonthEnd(
   expenses: readonly Expense[],
   month: MonthKey,
   now: Date,
 ): MonthProjection {
-  const daysInMonth = daysInMonthOf(month);
+  const monthDays = daysInMonth(month);
   const total = sumCents(expensesOfMonth(expenses, month));
   const phase = phaseOf(month, now);
   if (phase === "future") {
@@ -79,26 +71,29 @@ export function projectMonthEnd(
       projectedCents: 0,
       dailyAverageCents: 0,
       daysElapsed: 0,
-      daysInMonth,
+      daysInMonth: monthDays,
       finalized: false,
+      reliable: false,
     };
   }
   if (phase === "past") {
     return {
       projectedCents: total,
-      dailyAverageCents: Math.round(total / daysInMonth),
-      daysElapsed: daysInMonth,
-      daysInMonth,
+      dailyAverageCents: Math.round(total / monthDays),
+      daysElapsed: monthDays,
+      daysInMonth: monthDays,
       finalized: true,
+      reliable: true,
     };
   }
-  const daysElapsed = Math.min(Math.max(dayOfMonth(now), 1), daysInMonth);
+  const daysElapsed = Math.min(Math.max(dayOfMonth(now), 1), monthDays);
   return {
-    projectedCents: Math.max(total, Math.round((total / daysElapsed) * daysInMonth)),
+    projectedCents: Math.max(total, Math.round((total / daysElapsed) * monthDays)),
     dailyAverageCents: Math.round(total / daysElapsed),
     daysElapsed,
-    daysInMonth,
+    daysInMonth: monthDays,
     finalized: false,
+    reliable: daysElapsed >= MIN_PROJECTION_DAYS,
   };
 }
 
@@ -115,7 +110,7 @@ export function dailyAllowance(
   if (phaseOf(month, now) !== "current") return 0;
   const remaining = budgetCents - spentCents;
   if (remaining <= 0) return 0;
-  const daysLeft = daysInMonthOf(month) - dayOfMonth(now) + 1;
+  const daysLeft = daysInMonth(month) - dayOfMonth(now) + 1;
   return daysLeft <= 0 ? 0 : Math.floor(remaining / daysLeft);
 }
 
@@ -282,7 +277,10 @@ export function buildInsights(input: InsightInput): Insight[] {
           : {
               id: "meta-fechamento",
               tone: "positivo",
-              title: `Você fechou o mês ${formatBRL(-gap)} abaixo da meta`,
+              title:
+                gap === 0
+                  ? "Você fechou o mês exatamente na meta"
+                  : `Você fechou o mês ${formatBRL(-gap)} abaixo da meta`,
               detail: `Gastou ${formatBRL(spent)} para uma meta de ${formatBRL(budgetCents)}.`,
             },
       );
@@ -294,21 +292,26 @@ export function buildInsights(input: InsightInput): Insight[] {
         detail: `Gastou ${formatBRL(spent)} de ${formatBRL(budgetCents)} e ainda restam dias no mês.`,
       });
     } else {
-      list.push(
-        gap > 0
-          ? {
-              id: "meta-projecao",
-              tone: "alerta",
-              title: `No ritmo atual você fecha o mês em ${formatBRL(projection.projectedCents)}, ${formatBRL(gap)} acima da meta`,
-              detail: `Média de ${formatBRL(projection.dailyAverageCents)} por dia até agora.`,
-            }
-          : {
-              id: "meta-projecao",
-              tone: "positivo",
-              title: `No ritmo atual você fecha o mês em ${formatBRL(projection.projectedCents)}, ${formatBRL(-gap)} abaixo da meta`,
-              detail: `Média de ${formatBRL(projection.dailyAverageCents)} por dia até agora.`,
-            },
-      );
+      if (projection.reliable) {
+        list.push(
+          gap > 0
+            ? {
+                id: "meta-projecao",
+                tone: "alerta",
+                title: `No ritmo atual você fecha o mês em ${formatBRL(projection.projectedCents)}, ${formatBRL(gap)} acima da meta`,
+                detail: `Média de ${formatBRL(projection.dailyAverageCents)} por dia até agora.`,
+              }
+            : {
+                id: "meta-projecao",
+                tone: "positivo",
+                title:
+                  gap === 0
+                    ? `No ritmo atual você fecha o mês exatamente na meta`
+                    : `No ritmo atual você fecha o mês em ${formatBRL(projection.projectedCents)}, ${formatBRL(-gap)} abaixo da meta`,
+                detail: `Média de ${formatBRL(projection.dailyAverageCents)} por dia até agora.`,
+              },
+        );
+      }
       const allowance = dailyAllowance(budgetCents, spent, month, now);
       const daysLeft = projection.daysInMonth - projection.daysElapsed + 1;
       list.push({

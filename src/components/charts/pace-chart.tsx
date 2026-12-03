@@ -1,4 +1,5 @@
-import { cumulativeByDay, daysInMonth, elapsedDays } from "@/domain/charts";
+import { cumulativeByDay } from "@/domain/charts";
+import { daysInMonth, elapsedDays } from "@/domain/months";
 import type { Expense, MonthKey } from "@/domain/expense";
 import { formatBRL, formatBRLCompact, formatMonthLong } from "@/lib/format";
 
@@ -67,7 +68,7 @@ export function PaceChart({ expenses, month, previousMonth, now }: PaceChartProp
       <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
         <span className="inline-flex items-center gap-1.5">
           <span aria-hidden="true" className="h-0.5 w-5 rounded-full bg-ink" />
-          <span className="capitalize">{currentLabel}</span>
+          <span className="first-letter:uppercase">{currentLabel}</span>
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span
@@ -75,7 +76,7 @@ export function PaceChart({ expenses, month, previousMonth, now }: PaceChartProp
             className="w-5 border-t-2 border-dashed"
             style={{ borderColor: "var(--muted)" }}
           />
-          <span className="capitalize">{previousLabel}</span>
+          <span className="first-letter:uppercase">{previousLabel}</span>
         </span>
       </p>
 
